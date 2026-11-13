@@ -7,6 +7,13 @@ Built with Next.js (App Router), TypeScript, Tailwind CSS, next-intl and MDX. Ev
 generated at build time; there is no database and no CMS. All content lives in `content/`.
 `CLAUDE.md` is the full project brief, with every decision so far.
 
+## Highlights
+
+- Arabic-first, RTL by default, English under `/en`
+- Static site, no database, content in MDX
+- Build fails with a clear message if content is wrong
+- SEO: canonical links, sitemap, structured data, redirects
+
 ## Setup
 
 ```bash

@@ -15,7 +15,9 @@ const getNoindexPaths = (locale: Locale) =>
     ...getClinics()
       .filter((clinic) => clinic.seo?.noindex)
       .map((clinic) => `/clinics/${clinic.slug}`),
-    ...(getPage("privacy", locale)?.noindex ? ["/privacy"] : []),
+    ...["privacy", "refund-policy"]
+      .filter((slug) => getPage(slug, locale)?.noindex)
+      .map((slug) => `/${slug}`),
   ]);
 
 /** Article dates, so Google knows when a post was published. */

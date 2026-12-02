@@ -33,6 +33,7 @@ const BookPage = async ({ params }: PageProps<"/[locale]/book">) => {
   if (!hasLocale(routing.locales, locale)) notFound();
 
   const t = await getTranslations("Book");
+  const tConsultation = await getTranslations("Consultation");
   const tCta = await getTranslations("Cta");
   const tWhatsApp = await getTranslations("WhatsApp");
   const format = await getFormatter();
@@ -103,6 +104,20 @@ const BookPage = async ({ params }: PageProps<"/[locale]/book">) => {
           </p>
         </div>
       </Section>
+
+      {site.onlineConsultation && (
+        <div className="mx-auto max-w-site px-4">
+          <div className="flex flex-col gap-4 rounded-card bg-surface p-6 shadow-soft sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-xl font-bold">{tConsultation("bookCardTitle")}</h2>
+              <p className="mt-1 text-ink-muted">{tConsultation("bookCardText")}</p>
+            </div>
+            <ButtonLink href="/online-consultation" variant="secondary">
+              {tConsultation("title")}
+            </ButtonLink>
+          </div>
+        </div>
+      )}
 
       <Section title={t("clinicsTitle")}>
         <ul className="grid gap-6 sm:grid-cols-2">

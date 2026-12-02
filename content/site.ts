@@ -99,6 +99,16 @@ export const siteSettings: SiteSettings = {
   },
   whatsappNumber: "201097333303",
   email: "ramytagamo3clinic@gmail.com",
+  // From the doctor (2026-12-02): same price for all three methods.
+  onlineConsultation: {
+    priceEgp: 1000,
+    methods: ["video", "whatsapp", "phone"],
+    // Paymob payment link. Without it the page shows WhatsApp only.
+    // Must be a reusable link: Paymob Quick Links can be paid only once (tested 2026-12-02).
+    // Payment links don't work for a website (one payment only). The on-site Pay button
+    // (Intention API) will replace this; until then the page shows WhatsApp only.
+    paymentUrl: undefined,
+  },
   social: {
     instagram: "https://www.instagram.com/drramyagamy",
     tiktok: "https://www.tiktok.com/@drramiagamy.obg",

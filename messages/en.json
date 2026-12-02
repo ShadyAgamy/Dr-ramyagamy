@@ -11,7 +11,8 @@
     "book": "Book an appointment",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "tools": "Pregnancy calculators"
+    "tools": "Pregnancy calculators",
+    "onlineConsultation": "Online consultation"
   },
   "LanguageSwitcher": {
     "label": "العربية",
@@ -23,11 +24,16 @@
     "phone": "Phone",
     "whatsapp": "WhatsApp",
     "followUs": "Follow us",
-    "copyright": "© {year} {name}. All rights reserved."
+    "copyright": "© {year} {name}. All rights reserved.",
+    "email": "Email",
+    "legal": "Policies",
+    "privacy": "Privacy policy",
+    "refund": "Refund policy"
   },
   "WhatsApp": {
     "buttonLabel": "Chat on WhatsApp",
-    "prefilledMessage": "Hello, I would like to book an appointment with Dr. Ramy Agamy"
+    "prefilledMessage": "Hello, I would like to book an appointment with Dr. Ramy Agamy",
+    "consultationMessage": "Hello, I would like to book an online consultation with Dr. Ramy Agamy"
   },
   "Blog": {
     "title": "Articles",
@@ -172,5 +178,45 @@
       "howTitle": "How is it calculated?",
       "how": "Ovulation usually happens about 14 days before the next period. The most fertile days are the 5 days before ovulation, ovulation day and the day after. If your cycle is irregular the result is less accurate; a follicle-tracking ultrasound is the best way to confirm ovulation."
     }
+  },
+  "Consultation": {
+    "title": "Online consultation",
+    "description": "Consult Dr. Ramy Agamy online by video call, WhatsApp or phone, from Egypt or abroad. EGP 1,000 per consultation.",
+    "intro": "Talk to Dr. Ramy Agamy from wherever you are, in Egypt or abroad, by video call, WhatsApp or phone.",
+    "priceLabel": "Consultation price",
+    "priceNote": "Same price for all three methods.",
+    "methodsTitle": "Choose how to talk to the doctor",
+    "methods": {
+      "video": "Video call",
+      "whatsapp": "WhatsApp",
+      "phone": "Phone call"
+    },
+    "stepsTitle": "How it works",
+    "steps": [
+      {
+        "title": "Choose a time",
+        "text": "Message us on WhatsApp to choose the time and the method that suit you."
+      },
+      {
+        "title": "Pay online",
+        "text": "Pay the consultation fee by card on Paymob's secure payment page."
+      },
+      {
+        "title": "We confirm",
+        "text": "The clinic team confirms your appointment on WhatsApp."
+      },
+      {
+        "title": "Your consultation",
+        "text": "The doctor contacts you at your appointment time."
+      }
+    ],
+    "book": "Book on WhatsApp",
+    "pay": "Pay now",
+    "securePayment": "Payment is processed securely by Paymob. We never see or store your card details.",
+    "refundTitle": "Cancellation",
+    "refundText": "You can cancel at least 24 hours before your appointment for a full refund to the same card.",
+    "refundLink": "Refund policy",
+    "bookCardTitle": "Live abroad or can't visit the clinic?",
+    "bookCardText": "Book an online consultation by video call, WhatsApp or phone."
   }
 }

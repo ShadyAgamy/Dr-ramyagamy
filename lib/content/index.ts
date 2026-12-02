@@ -234,6 +234,8 @@ export const getPagePaths = (locale: Locale): string[] => [
   "/tools/due-date",
   "/tools/ovulation",
   ...(getPage("privacy", locale) ? ["/privacy"] : []),
+  ...(getPage("refund-policy", locale) ? ["/refund-policy"] : []),
+  ...(getSiteSettings().onlineConsultation ? ["/online-consultation"] : []),
   ...getClinics().map((clinic) => `/clinics/${clinic.slug}`),
   ...getServices(locale).map((service) => `/services/${service.slug}`),
   ...getPosts(locale).map((post) => `/blog/${post.slug}`),

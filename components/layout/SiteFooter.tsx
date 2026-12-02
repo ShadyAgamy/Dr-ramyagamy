@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { getClinics, getPosts, getSiteSettings, localize } from "@/lib/content";
+import { getClinics, getPage, getPosts, getSiteSettings, localize } from "@/lib/content";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { bookHref, visibleNavItems } from "./nav-items";
 
@@ -15,6 +15,11 @@ export function SiteFooter() {
   const site = getSiteSettings();
   const navItems = visibleNavItems(getPosts(locale).length > 0);
   const doctorName = localize(site.doctorName, locale);
+  // Policy pages Paymob asks for, shown only when their file exists.
+  const legalLinks = [
+    { href: "/privacy", label: t("privacy"), exists: Boolean(getPage("privacy", locale)) },
+    { href: "/refund-policy", label: t("refund"), exists: Boolean(getPage("refund-policy", locale)) },
+  ].filter((link) => link.exists);
 
   const socialLinks = [
     { label: "Instagram", href: site.social.instagram },
@@ -54,6 +59,13 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            {site.onlineConsultation && (
+              <li>
+                <Link href="/online-consultation" className={linkClass}>
+                  {tNav("onlineConsultation")}
+                </Link>
+              </li>
+            )}
             <li>
               <Link href={bookHref} className={linkClass}>
                 {tNav("book")}
@@ -107,6 +119,14 @@ export function SiteFooter() {
                 {t("whatsapp")}
               </a>
             </li>
+            {site.email && (
+              <li>
+                <span>{t("email")}: </span>
+                <a href={`mailto:${site.email}`} dir="ltr" className={`${linkClass} break-all`}>
+                  {site.email}
+                </a>
+              </li>
+            )}
           </ul>
         </div>
 
@@ -133,9 +153,22 @@ export function SiteFooter() {
 
       <div className="border-t border-white/10">
         {/* Extra bottom padding on mobile so the floating WhatsApp button does not cover this line. */}
-        <p className="mx-auto max-w-site px-4 pt-4 pb-24 text-sm md:pb-4">
-          {t("copyright", { year: new Date().getFullYear(), name: doctorName })}
-        </p>
+        <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 pt-4 pb-24 text-sm md:pb-4">
+          <p>{t("copyright", { year: new Date().getFullYear(), name: doctorName })}</p>
+          {legalLinks.length > 0 && (
+            <nav aria-label={t("legal")}>
+              <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                {legalLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className={linkClass}>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+        </div>
       </div>
     </footer>
   );

@@ -59,6 +59,8 @@ export type SiteSettings = {
   /** Digits only, with country code, as wa.me expects, e.g. "201097333303". */
   whatsappNumber: string;
   email?: string;
+  /** Paid online consultation (Paymob). The page hides the Pay button until paymentUrl is set. */
+  onlineConsultation?: OnlineConsultation;
   social: {
     instagram?: string;
     tiktok?: string;
@@ -67,6 +69,16 @@ export type SiteSettings = {
     /** Google Business Profile link that opens the "write a review" box. */
     googleReview?: string;
   };
+};
+
+export type ConsultationMethod = "video" | "whatsapp" | "phone";
+
+export type OnlineConsultation = {
+  /** Price in Egyptian pounds. */
+  priceEgp: number;
+  methods: ConsultationMethod[];
+  /** Paymob payment link (Dashboard → Payment Links). */
+  paymentUrl?: string;
 };
 
 export type Weekday =

@@ -107,6 +107,8 @@ export function SiteFooter() {
               </a>
             </li>
             <li>
+              <span>{t("whatsapp")}: </span>
+              {/* WhatsApp uses the same number as the phone. */}
               <a
                 href={buildWhatsAppUrl(
                   site.whatsappNumber,
@@ -114,14 +116,16 @@ export function SiteFooter() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
+                dir="ltr"
                 className={linkClass}
               >
-                {t("whatsapp")}
+                {site.phone.display}
               </a>
             </li>
             {site.email && (
               <li>
-                <span>{t("email")}: </span>
+                {/* Label on its own line, so the address fits in one piece. */}
+                <span className="block">{t("email")}:</span>
                 <a href={`mailto:${site.email}`} dir="ltr" className={`${linkClass} break-all`}>
                   {site.email}
                 </a>

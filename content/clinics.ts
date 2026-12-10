@@ -24,6 +24,18 @@ export const clinics: Clinic[] = [
     city: { ar: "القاهرة", en: "Cairo" },
     // His own Google Maps listing (shared by the developer 2026-10-17).
     mapsUrl: "https://maps.app.goo.gl/Nx9impNYht2tGKfHA",
+    // Search title and description: the site's main page for "doctor + New Cairo"
+    // searches. The layout adds " | د. رامي عجمي" to the title.
+    seo: {
+      metaTitle: {
+        ar: "دكتور نساء وتوليد في التجمع الخامس",
+        en: "Gynecologist in New Cairo",
+      },
+      metaDescription: {
+        ar: "عيادة د. رامي عجمي، استشاري النساء والتوليد والحقن المجهري، في مركز HCC بالتجمع الخامس: العنوان والخريطة ومواعيد العيادة، واحجزي موعدك بالواتساب أو الهاتف.",
+        en: "Dr. Ramy Agamy's clinic at HCC, Fifth Settlement, New Cairo: consultant of obstetrics, gynecology and ICSI. Address, map, clinic hours, and booking by WhatsApp or phone.",
+      },
+    },
     lat: 30.019826,
     lng: 31.435876,
     schedule: [
@@ -72,6 +84,17 @@ export const clinics: Clinic[] = [
     city: { ar: "القاهرة", en: "Cairo" },
     // The Medical Hub Center listing on Google Maps (shared by the developer 2026-10-17).
     mapsUrl: "https://maps.app.goo.gl/uuQDutCftQwzvzRZA",
+    // Same idea as New Cairo, for "doctor + Madinaty" searches.
+    seo: {
+      metaTitle: {
+        ar: "دكتور نساء وتوليد في مدينتي",
+        en: "Gynecologist in Madinaty",
+      },
+      metaDescription: {
+        ar: "عيادة د. رامي عجمي، استشاري النساء والتوليد والحقن المجهري، في Medical Hub Center بمدينتي (ايست هب): العنوان والخريطة ومواعيد العيادة، واحجزي موعدك بالواتساب أو الهاتف.",
+        en: "Dr. Ramy Agamy at Medical Hub Center, East Hub, Madinaty: consultant of obstetrics, gynecology and ICSI. Address, map, clinic hours, and booking by WhatsApp or phone.",
+      },
+    },
     lat: 30.0802,
     lng: 31.673373,
     schedule: [

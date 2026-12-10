@@ -15,6 +15,18 @@ export const services: Service[] = [
       ar: "تخصيب البويضات في المعمل ثم نقل أفضل الأجنة إلى الرحم. في الحقن المجهري يُحقن حيوان منوي واحد مختار داخل كل بويضة ناضجة، وهو الحل الأنسب لضعف الحيوانات المنوية الشديد وفشل الإخصاب السابق.",
       en: "Eggs are fertilized in the lab and the best embryos are transferred to the uterus. In ICSI, a single selected sperm is injected into each mature egg: the method of choice for severe male factor and previous fertilization failure.",
     },
+    // Search title and description, worded the way patients search
+    // ("دكتور حقن مجهري" + area). The layout adds " | د. رامي عجمي" to the title.
+    seo: {
+      metaTitle: {
+        ar: "دكتور حقن مجهري وأطفال أنابيب في التجمع الخامس",
+        en: "ICSI and IVF Doctor in New Cairo",
+      },
+      metaDescription: {
+        ar: "الحقن المجهري وأطفال الأنابيب مع د. رامي عجمي، استشاري الحقن المجهري، في عيادته بالتجمع الخامس ومدينتي: متى يكون الحل المناسب، وخطوات الرحلة، والحجز بالواتساب أو الهاتف.",
+        en: "ICSI and IVF with Dr. Ramy Agamy, ICSI consultant, at his clinics in New Cairo and Madinaty: when ICSI is the right choice, the steps, and booking by WhatsApp or phone.",
+      },
+    },
     order: 1,
   },
   {
@@ -24,6 +36,16 @@ export const services: Service[] = [
     summary: {
       ar: "تقييم شامل للزوجين معًا لمعرفة سبب تأخر الحمل، في التبويض أو الأنابيب أو الرحم أو الحيوانات المنوية، ثم خطة علاج تبدأ بالأبسط وتتدرج حسب السبب والسن.",
       en: "A full assessment of both partners to find the cause of delayed pregnancy, whether ovulation, the tubes, the uterus or the sperm, then a treatment plan that starts simple and steps up according to the cause and age.",
+    },
+    seo: {
+      metaTitle: {
+        ar: "دكتور علاج تأخر الإنجاب في التجمع الخامس",
+        en: "Infertility Doctor in New Cairo",
+      },
+      metaDescription: {
+        ar: "علاج تأخر الإنجاب وتأخر الحمل مع د. رامي عجمي في التجمع الخامس ومدينتي: أشهر الأسباب، والتقييم الحديث للزوجين، وخطة علاج تبدأ بالأبسط. احجزي بالواتساب أو الهاتف.",
+        en: "Infertility treatment with Dr. Ramy Agamy in New Cairo and Madinaty: common causes, a modern assessment of both partners, and a plan that starts simple. Book by WhatsApp or phone.",
+      },
     },
     order: 2,
   },
@@ -85,6 +107,17 @@ export const services: Service[] = [
       ar: "تشخيص وعلاج مشاكل الرحم والمبايض والأنابيب بمنظار البطن أو منظار الرحم، بفتحات صغيرة أو بدون جرح، مع ألم أقل وتعافٍ أسرع من الجراحة المفتوحة.",
       en: "Diagnosing and treating problems of the uterus, ovaries and tubes by laparoscopy or hysteroscopy, through small incisions or none, with less pain and faster recovery than open surgery.",
     },
+    // "Doctor in New Cairo", not "surgery in New Cairo": surgeries are in hospitals.
+    seo: {
+      metaTitle: {
+        ar: "دكتور مناظير نسائية في التجمع الخامس",
+        en: "Gynecologic Laparoscopy Doctor in New Cairo",
+      },
+      metaDescription: {
+        ar: "جراحات منظار الرحم ومنظار البطن مع د. رامي عجمي، الحاصل على دبلومة المناظير عالية الدقة من كليرمونت - فرنسا. الكشف في التجمع الخامس ومدينتي، واحجزي بالواتساب أو الهاتف.",
+        en: "Hysteroscopy and laparoscopy with Dr. Ramy Agamy, who holds a diploma in high-precision endoscopy from Clermont, France. Consultations in New Cairo and Madinaty; book by WhatsApp or phone.",
+      },
+    },
     order: 8,
   },
   {
@@ -124,6 +157,17 @@ export const services: Service[] = [
     summary: {
       ar: "متابعة الأم والجنين من قبل الحمل حتى ما بعد الولادة: سونار في مواعيده، وتحاليل الفحص المبكر، ومتابعة الضغط والسكر، والاستعداد للولادة الطبيعية أو القيصرية.",
       en: "Care for mother and baby from before pregnancy until after delivery: scans on schedule, early screening tests, blood pressure and sugar checks, and preparation for natural or cesarean delivery.",
+    },
+    // "Doctor in New Cairo": deliveries are in hospitals, not at the clinic.
+    seo: {
+      metaTitle: {
+        ar: "دكتور متابعة حمل وولادة في التجمع الخامس",
+        en: "Pregnancy and Delivery Doctor in New Cairo",
+      },
+      metaDescription: {
+        ar: "متابعة الحمل والولادة مع د. رامي عجمي في التجمع الخامس ومدينتي: مواعيد السونار الأساسية، والتحاليل المهمة، والعلامات التي تستدعي التواصل فورًا. احجزي بالواتساب أو الهاتف.",
+        en: "Pregnancy care with Dr. Ramy Agamy in New Cairo and Madinaty: key ultrasound scans, important tests, and warning signs that need a call right away. Book by WhatsApp or phone.",
+      },
     },
     order: 12,
   },

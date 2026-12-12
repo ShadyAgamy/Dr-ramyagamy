@@ -3,6 +3,30 @@
 Personal site for Dr. Ramy Agamy (د. رامي عجمي), consultant of obstetrics, gynecology and ICSI.
 Live at **https://ramyagamy.com**. Arabic is the default language (`/`), English is under `/en`.
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/1951356d-070e-43e4-8aeb-5c13b03ccb60" alt="Homepage in Arabic (RTL)" width="48%" />
+  <img src="https://github.com/user-attachments/assets/3b76388b-c1bd-4de8-9510-91edd6756008" alt="Homepage in English" width="48%" />
+</p>
+
+## What I built
+
+A bilingual website for a real OB/GYN clinic in Cairo. Patients use it to learn about
+the doctor and his services, read articles, and book an appointment by phone or WhatsApp.
+
+Live since launch, and linked from the doctor's social media pages.
+
+It is built to be found on Google: structured data, a sitemap, canonical links, and
+redirects for old URLs. Mobile Lighthouse score: 94.
+
+**Next:** online payment for online consultations.
+
+## How I built it
+
+Built with [Claude Code](https://claude.com/claude-code) as my pair programmer.
+I reviewed and approved every change, and I handle the client, the content, and the deployment.
+
+## Tech
+
 Built with Next.js (App Router), TypeScript, Tailwind CSS, next-intl and MDX. Every page is
 generated at build time; there is no database and no CMS. All content lives in `content/`.
 `CLAUDE.md` is the full project brief, with every decision so far.
@@ -10,7 +34,6 @@ generated at build time; there is no database and no CMS. All content lives in `
 ## Highlights
 
 - Arabic-first, RTL by default, English under `/en`
-- Static site, no database, content in MDX
 - Build fails with a clear message if content is wrong
 - SEO: canonical links, sitemap, structured data, redirects
 

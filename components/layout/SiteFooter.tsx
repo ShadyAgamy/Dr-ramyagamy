@@ -1,7 +1,14 @@
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { getClinics, getPage, getPosts, getSiteSettings, localize } from "@/lib/content";
+import {
+  getClinic,
+  getClinics,
+  getPage,
+  getPosts,
+  getSiteSettings,
+  localize,
+} from "@/lib/content";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { bookHref, visibleNavItems } from "./nav-items";
 
@@ -15,10 +22,25 @@ export function SiteFooter() {
   const site = getSiteSettings();
   const navItems = visibleNavItems(getPosts(locale).length > 0);
   const doctorName = localize(site.doctorName, locale);
+  const mainClinic = getClinic("new-cairo");
+  const mainClinicAddress =
+    mainClinic?.address &&
+    t("addressLine", {
+      address: localize(mainClinic.address, locale),
+      city: localize(mainClinic.city, locale),
+    });
   // Policy pages Paymob asks for, shown only when their file exists.
   const legalLinks = [
-    { href: "/privacy", label: t("privacy"), exists: Boolean(getPage("privacy", locale)) },
-    { href: "/refund-policy", label: t("refund"), exists: Boolean(getPage("refund-policy", locale)) },
+    {
+      href: "/privacy",
+      label: t("privacy"),
+      exists: Boolean(getPage("privacy", locale)),
+    },
+    {
+      href: "/refund-policy",
+      label: t("refund"),
+      exists: Boolean(getPage("refund-policy", locale)),
+    },
   ].filter((link) => link.exists);
 
   const socialLinks = [
@@ -96,6 +118,23 @@ export function SiteFooter() {
         <div>
           <h2 className={headingClass}>{t("contact")}</h2>
           <ul className="space-y-2">
+            {mainClinicAddress && (
+              <li>
+                <span className="block">{t("address")}:</span>
+                {mainClinic?.mapsUrl ? (
+                  <a
+                    href={mainClinic.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    {mainClinicAddress}
+                  </a>
+                ) : (
+                  <span>{mainClinicAddress}</span>
+                )}
+              </li>
+            )}
             <li>
               <span>{t("phone")}: </span>
               <a
@@ -126,7 +165,11 @@ export function SiteFooter() {
               <li>
                 {/* Label on its own line, so the address fits in one piece. */}
                 <span className="block">{t("email")}:</span>
-                <a href={`mailto:${site.email}`} dir="ltr" className={`${linkClass} break-all`}>
+                <a
+                  href={`mailto:${site.email}`}
+                  dir="ltr"
+                  className={`${linkClass} break-all`}
+                >
                   {site.email}
                 </a>
               </li>
@@ -158,7 +201,12 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         {/* Extra bottom padding on mobile so the floating WhatsApp button does not cover this line. */}
         <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 pt-4 pb-24 text-sm md:pb-4">
-          <p>{t("copyright", { year: new Date().getFullYear(), name: doctorName })}</p>
+          <p>
+            {t("copyright", {
+              year: new Date().getFullYear(),
+              name: doctorName,
+            })}
+          </p>
           {legalLinks.length > 0 && (
             <nav aria-label={t("legal")}>
               <ul className="flex flex-wrap gap-x-5 gap-y-2">

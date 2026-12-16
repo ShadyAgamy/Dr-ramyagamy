@@ -21,6 +21,8 @@
   "Footer": {
     "quickLinks": "Quick links",
     "contact": "Contact",
+    "address": "Address",
+    "addressLine": "{address}, {city}",
     "phone": "Phone",
     "whatsapp": "WhatsApp",
     "followUs": "Follow us",

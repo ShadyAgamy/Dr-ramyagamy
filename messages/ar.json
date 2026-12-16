@@ -21,6 +21,8 @@
   "Footer": {
     "quickLinks": "روابط سريعة",
     "contact": "تواصلي معنا",
+    "address": "العنوان",
+    "addressLine": "{address}، {city}",
     "phone": "الهاتف",
     "whatsapp": "واتساب",
     "followUs": "تابعينا",

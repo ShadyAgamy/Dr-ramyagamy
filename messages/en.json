@@ -199,7 +199,7 @@
       },
       {
         "title": "Pay online",
-        "text": "Pay the consultation fee by card on Paymob's secure payment page."
+        "text": "Pay the consultation fee below by card, on Paymob's secure payment page."
       },
       {
         "title": "We confirm",
@@ -217,6 +217,45 @@
     "refundText": "You can cancel at least 24 hours before your appointment for a full refund to the same card.",
     "refundLink": "Refund policy",
     "bookCardTitle": "Live abroad or can't visit the clinic?",
-    "bookCardText": "Book an online consultation by video call, WhatsApp or phone."
+    "bookCardText": "Book an online consultation by video call, WhatsApp or phone.",
+    "form": {
+      "title": "Pay for your consultation",
+      "intro": "Enter your details, then you'll go to Paymob's secure page to pay by card.",
+      "name": "Full name",
+      "phone": "Mobile number (WhatsApp)",
+      "phoneHint": "We'll confirm your appointment on this number. From abroad, start with your country code, e.g. +971.",
+      "email": "Email",
+      "emailHint": "Paymob sends your payment receipt here.",
+      "privacyNote": "Please don't write any medical details here. The doctor will ask you about them during the consultation.",
+      "submit": "Pay {price}",
+      "methodsNote": "Visa or Mastercard.",
+      "errorForm": "Please check your name, mobile number and email, then try again.",
+      "errorPayment": "We couldn't open the payment page. Please try again in a few minutes, or message us on WhatsApp."
+    },
+    "thankYou": {
+      "metaTitle": "Payment result",
+      "success": {
+        "title": "Payment received, thank you",
+        "text": "We'll message you on WhatsApp to confirm your consultation time. Paymob has also emailed you a receipt."
+      },
+      "pending": {
+        "title": "Your payment is being processed",
+        "text": "This can take a few minutes. We'll message you on WhatsApp once it's confirmed."
+      },
+      "failed": {
+        "title": "The payment didn't go through",
+        "text": "No money was taken. You can try again, or use another card."
+      },
+      "unknown": {
+        "title": "We couldn't confirm your payment here",
+        "text": "If you paid, message us on WhatsApp and we'll check it for you."
+      },
+      "transactionLabel": "Transaction number (keep it)",
+      "whatsapp": "Message us on WhatsApp",
+      "whatsappPaid": "Hello, I paid for an online consultation. Transaction number: {transactionId}. I'd like to confirm my appointment time.",
+      "whatsappHelp": "Hello, I have a question about paying for an online consultation.",
+      "tryAgain": "Try again",
+      "home": "Back to the home page"
+    }
   }
 }

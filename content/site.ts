@@ -103,11 +103,7 @@ export const siteSettings: SiteSettings = {
   onlineConsultation: {
     priceEgp: 1000,
     methods: ["video", "whatsapp", "phone"],
-    // Paymob payment link. Without it the page shows WhatsApp only.
-    // Must be a reusable link: Paymob Quick Links can be paid only once (tested 2026-12-02).
-    // Payment links don't work for a website (one payment only). The on-site Pay button
-    // (Intention API) will replace this; until then the page shows WhatsApp only.
-    paymentUrl: undefined,
+    // Patients pay on the page (lib/paymob.ts). The pay form shows once the Paymob keys are set.
   },
   social: {
     instagram: "https://www.instagram.com/drramyagamy",

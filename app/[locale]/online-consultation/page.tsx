@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getFormatter, getTranslations } from "next-intl/server";
+import { PayForm } from "@/components/consultation/PayForm";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { CheckIcon, LockIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -9,10 +10,13 @@ import { Section } from "@/components/ui/Section";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { getPage, getSiteSettings } from "@/lib/content";
+import { isPaymobConfigured } from "@/lib/paymob";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
-export const generateMetadata = async ({ params }: PageProps<"/[locale]/online-consultation">): Promise<Metadata> => {
+export const generateMetadata = async ({
+  params,
+}: PageProps<"/[locale]/online-consultation">): Promise<Metadata> => {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations("Consultation");
@@ -25,10 +29,12 @@ export const generateMetadata = async ({ params }: PageProps<"/[locale]/online-c
 };
 
 /**
- * /online-consultation: price, methods and steps. The "Pay now" button opens the
- * Paymob payment link from content/site.ts, and stays hidden until that link is set.
+ * /online-consultation: price, methods, steps and the pay form. The form posts to
+ * /api/checkout (Paymob). It stays hidden until the Paymob keys are set.
  */
-const OnlineConsultationPage = async ({ params }: PageProps<"/[locale]/online-consultation">) => {
+const OnlineConsultationPage = async ({
+  params,
+}: PageProps<"/[locale]/online-consultation">) => {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
 
@@ -41,6 +47,7 @@ const OnlineConsultationPage = async ({ params }: PageProps<"/[locale]/online-co
   const format = await getFormatter();
   const steps = t.raw("steps") as { title: string; text: string }[];
   const hasRefundPage = Boolean(getPage("refund-policy", locale));
+  const canPayOnline = isPaymobConfigured();
   const price = format.number(consultation.priceEgp, {
     style: "currency",
     currency: "EGP",
@@ -57,14 +64,17 @@ const OnlineConsultationPage = async ({ params }: PageProps<"/[locale]/online-co
             <p className="text-sm text-ink-muted">{t("priceNote")}</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            {consultation.paymentUrl && (
-              <ButtonLink href={consultation.paymentUrl} external>
+            {canPayOnline && (
+              <ButtonLink href="#pay" external>
                 <LockIcon className="size-5" />
                 {t("pay")}
               </ButtonLink>
             )}
             <ButtonLink
-              href={buildWhatsAppUrl(site.whatsappNumber, tWhatsApp("consultationMessage"))}
+              href={buildWhatsAppUrl(
+                site.whatsappNumber,
+                tWhatsApp("consultationMessage"),
+              )}
               variant="whatsapp"
               external
             >
@@ -78,7 +88,10 @@ const OnlineConsultationPage = async ({ params }: PageProps<"/[locale]/online-co
       <Section title={t("methodsTitle")}>
         <ul className="grid gap-4 sm:grid-cols-3">
           {consultation.methods.map((method) => (
-            <li key={method} className="flex items-center gap-3 rounded-card bg-surface p-5 font-bold shadow-soft">
+            <li
+              key={method}
+              className="flex items-center gap-3 rounded-card bg-surface p-5 font-bold shadow-soft"
+            >
               <CheckIcon className="size-5 shrink-0 text-brand-strong" />
               {t(`methods.${method}`)}
             </li>
@@ -89,7 +102,10 @@ const OnlineConsultationPage = async ({ params }: PageProps<"/[locale]/online-co
       <Section title={t("stepsTitle")}>
         <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (
-            <li key={step.title} className="flex flex-col gap-3 rounded-card bg-surface p-6 shadow-soft">
+            <li
+              key={step.title}
+              className="flex flex-col gap-3 rounded-card bg-surface p-6 shadow-soft"
+            >
               <span className="grid size-10 place-items-center rounded-full bg-brand font-bold text-ink">
                 {format.number(index + 1)}
               </span>
@@ -107,13 +123,23 @@ const OnlineConsultationPage = async ({ params }: PageProps<"/[locale]/online-co
           <p className="rounded-card border border-brand-soft bg-surface p-5">
             <strong>{t("refundTitle")}:</strong> {t("refundText")}{" "}
             {hasRefundPage && (
-              <Link href="/refund-policy" className="font-medium text-brand-strong underline underline-offset-4">
+              <Link
+                href="/refund-policy"
+                className="font-medium text-brand-strong underline underline-offset-4"
+              >
                 {t("refundLink")}
               </Link>
             )}
           </p>
         </div>
       </Section>
+
+      {canPayOnline && (
+        <Section id="pay" title={t("form.title")}>
+          <p className="mb-6 max-w-2xl text-ink-muted">{t("form.intro")}</p>
+          <PayForm locale={locale} price={price} />
+        </Section>
+      )}
     </>
   );
 };

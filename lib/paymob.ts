@@ -120,12 +120,15 @@ export const createCheckoutUrl = async ({
   return url.toString();
 };
 
-/** True when the Paymob keys are set. The pay form only shows when they are. */
+/**
+ * True when Paymob is set up. The pay form only shows when it is.
+ * Checks only the non-secret keys: this runs at build time, and secrets read
+ * during the build end up in the build cache (Netlify's secret scan then fails).
+ * The secret keys are read only when a payment happens.
+ */
 export const isPaymobConfigured = () =>
   Boolean(
-    process.env.PAYMOB_SECRET_KEY &&
     process.env.NEXT_PUBLIC_PAYMOB_PUBLIC_KEY &&
-    process.env.PAYMOB_HMAC_SECRET &&
     process.env.PAYMOB_INTEGRATION_IDS,
   );
 

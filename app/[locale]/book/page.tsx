@@ -27,7 +27,6 @@ export const generateMetadata = async ({
   });
 };
 
-/** /book: booking is by WhatsApp or phone, handled by the clinic. */
 const BookPage = async ({ params }: PageProps<"/[locale]/book">) => {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
@@ -109,8 +108,12 @@ const BookPage = async ({ params }: PageProps<"/[locale]/book">) => {
         <div className="mx-auto max-w-site px-4">
           <div className="flex flex-col gap-4 rounded-card bg-surface p-6 shadow-soft sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-xl font-bold">{tConsultation("bookCardTitle")}</h2>
-              <p className="mt-1 text-ink-muted">{tConsultation("bookCardText")}</p>
+              <h2 className="text-xl font-bold">
+                {tConsultation("bookCardTitle")}
+              </h2>
+              <p className="mt-1 text-ink-muted">
+                {tConsultation("bookCardText")}
+              </p>
             </div>
             <ButtonLink href="/online-consultation" variant="secondary">
               {tConsultation("title")}
